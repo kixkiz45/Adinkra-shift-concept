@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Adinkra Shift Concept Art</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #222;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="conceptCanvas"></canvas>
+  <script>
+    const canvas = document.getElementById("conceptCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Draw background with Adinkra-inspired symbols
+    function drawBackground() {
+      const colors = ["#E74C3C", "#F1C40F", "#2ECC71", "#3498DB"];
+      ctx.fillStyle = "#222";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 50; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const size = 20 + Math.random() * 30;
+        ctx.globalAlpha = 0.2;
+        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+        // Draw a circle as the base of a symbol
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        // Overlay a simple cross to evoke Adinkra motifs
+        ctx.strokeStyle = colors[Math.floor(Math.random() * colors.length)];
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x - size / 2, y);
+        ctx.lineTo(x + size / 2, y);
+        ctx.moveTo(x, y - size / 2);
+        ctx.lineTo(x, y + size / 2);
+        ctx.stroke();
+      }
+    }
+
+    // Draw main character forms (triangle, square, circle)
+    function drawShapes() {
+      const centerX = canvas.width / 4;
+      const centerY = canvas.height / 2;
+      const size = 50;
+
+      // Triangle (jump form)
+      ctx.fillStyle = "#F39C12";
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY - size);
+      ctx.lineTo(centerX - size, centerY + size);
+      ctx.lineTo(centerX + size, centerY + size);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "#FFF";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Square (power form)
+      const squareX = centerX * 1.5;
+      ctx.fillStyle = "#2980B9";
+      ctx.fillRect(squareX - size, centerY - size, size * 2, size * 2);
+      ctx.strokeStyle = "#FFF";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(squareX - size, centerY - size, size * 2, size * 2);
+
+      // Circle (roll form)
+      const circleX = centerX * 2.2;
+      ctx.fillStyle = "#27AE60";
+      ctx.beginPath();
+      ctx.arc(circleX, centerY, size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#FFF";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // Render the concept art
+    drawBackground();
+    drawShapes();
+  </script>
+</body>
+</html>
